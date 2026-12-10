@@ -4,7 +4,9 @@ import Star from "./Star";
 const containerStyle = {
   display: "flex",
   alignItems: "center",
-  gap: "16px",
+  flexWrap: "wrap",
+  gap: "1rem",
+  maxWidth: "100%",
 };
 
 const RatingComponent = ({

@@ -12,6 +12,7 @@ A movie discovery and personal watchlist application. Search for movies, explore
 - Review watchlist averages and remove movies.
 - Persist your watched list in the current browser using `localStorage`.
 - Show useful feedback for missing movies, API errors, and API request limits.
+- Adapt the layout for mobile, tablet, and desktop screen sizes.
 
 ## Built with
 
