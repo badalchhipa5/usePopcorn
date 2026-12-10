@@ -2,7 +2,7 @@
 
 A movie discovery and personal watchlist application. Search for movies, explore their details, and save the ones you have watched with your own rating.
 
-**Live application:** _Add the deployed website URL here._
+**Live application:** https://usepopcorn05.netlify.app/
 
 ## Features
 
