@@ -12,7 +12,7 @@ const initialList = JSON.parse(localStorage.getItem("watchList")) || [];
 
 function App() {
   const [query, setQuery] = useState("");
-  const [selectedMovie, setSelectedMovie] = useState(null);
+  const [selectedMovieID, setSelectedMovieID] = useState(null);
   const [watchedMovies, setWatchedMovies] = useState(initialList);
 
   const handleInputChange = (e) => {
@@ -27,7 +27,7 @@ function App() {
       return newList;
     });
 
-    setSelectedMovie(null);
+    setSelectedMovieID(null);
   };
 
   return (
@@ -40,23 +40,23 @@ function App() {
       <section id="main" className="main-view">
         <Box>
           <MoviesList
-            searchFor={query}
-            onMovieSelect={(movieDetails) => setSelectedMovie(movieDetails)}
+            searchQuery={query}
+            onMovieSelect={(imdbID) => setSelectedMovieID(imdbID)}
           />
         </Box>
 
         <Box>
-          {selectedMovie ? (
+          {selectedMovieID ? (
             <>
               <MovieDetails
-                key={selectedMovie.imdbID}
-                movie={selectedMovie}
+                key={selectedMovieID}
+                id={selectedMovieID}
                 onAddToWatchedMovies={handleRating}
-                onBackClick={() => setSelectedMovie(null)}
+                onBackClick={() => setSelectedMovieID(null)}
                 reviewed={
-                  (selectedMovie &&
+                  (selectedMovieID &&
                     watchedMovies?.find(
-                      (movie) => movie.imdbID === selectedMovie.imdbID,
+                      (movie) => movie.imdbID === selectedMovieID,
                     )) ||
                   0
                 }
