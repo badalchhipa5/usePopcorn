@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
 import NavaBar from "./components/NavBar";
@@ -15,8 +15,18 @@ function App() {
   const [selectedMovieID, setSelectedMovieID] = useState(null);
   const [watchedMovies, setWatchedMovies] = useState(initialList);
 
-  const handleInputChange = (e) => {
-    setQuery(e.target.value);
+  useEffect(() => {
+    document.addEventListener("keydown", (e) => {
+      if (selectedMovieID && e.key === "Escape") setSelectedMovieID(null);
+      if (query && e.key === "Enter") {
+        setQuery("");
+        document.getElementsByTagName("input").focus;
+      }
+    });
+  }, [selectedMovieID, query]);
+
+  const handleMovieSelect = function (imdbID) {
+    setSelectedMovieID((movieID) => (imdbID === movieID ? null : imdbID));
   };
 
   const handleRating = (movieToAdd) => {
@@ -34,15 +44,12 @@ function App() {
     <main>
       <NavaBar
         inputValue={query}
-        onInputChange={handleInputChange}
+        onInputChange={(e) => setQuery(e.target.value)}
         moviesCount={0}
       />
       <section id="main" className="main-view">
         <Box>
-          <MoviesList
-            searchQuery={query}
-            onMovieSelect={(imdbID) => setSelectedMovieID(imdbID)}
-          />
+          <MoviesList searchQuery={query} onMovieSelect={handleMovieSelect} />
         </Box>
 
         <Box>
